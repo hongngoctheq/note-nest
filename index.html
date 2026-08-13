@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#27483d">
+  <title>Trang Mở</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">TM</span><span><strong>Trang Mở</strong><small>Mỗi cuốn sổ, một thế giới riêng</small></span></div>
+      <button class="primary full" id="newNotebookBtn">＋ Tạo notebook</button>
+      <nav class="side-nav">
+        <button class="nav-item active" data-filter="all">▦ Tất cả notebook <span id="allCount">0</span></button>
+        <button class="nav-item" data-filter="favorite">☆ Yêu thích <span id="favCount">0</span></button>
+      </nav>
+      <div class="sidebar-foot">Dữ liệu được tự động lưu trên trình duyệt này.</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+        <div class="search"><span>⌕</span><input id="searchInput" placeholder="Tìm notebook hoặc trang..."></div>
+        <button class="icon-btn" id="exportBtn" title="Sao lưu dữ liệu">⇩</button>
+        <label class="icon-btn upload-label" title="Khôi phục dữ liệu">⇧<input id="importInput" type="file" accept="application/json"></label>
+      </header>
+
+      <section class="library-view" id="libraryView">
+        <div class="hero-row">
+          <div><p class="eyebrow">THƯ VIỆN CỦA TÔI</p><h1>Notebook</h1><p class="muted">Ghi chép, đọc tài liệu và kết nối ý tưởng trong cùng một nơi.</p></div>
+          <div class="view-toggle"><button class="active" data-view="grid">▦</button><button data-view="list">☷</button></div>
+        </div>
+        <div class="notebook-grid" id="notebookGrid"></div>
+        <div class="empty-state hidden" id="emptyState"><div>✦</div><h2>Chưa tìm thấy notebook</h2><p>Thử từ khóa khác hoặc tạo một cuốn sổ mới.</p></div>
+      </section>
+
+      <section class="workspace hidden" id="workspace">
+        <div class="workspace-head">
+          <button class="back-btn" id="backBtn">← Thư viện</button>
+          <div class="workspace-title"><span id="bookDot"></span><input id="bookTitle" aria-label="Tên notebook"></div>
+          <button class="icon-btn" id="favoriteBtn" title="Yêu thích">☆</button>
+          <button class="danger-link" id="deleteBookBtn">Xóa</button>
+        </div>
+        <div class="workspace-body">
+          <aside class="page-panel">
+            <button class="primary full" id="newPageBtn">＋ Trang mới</button>
+            <div class="page-list" id="pageList"></div>
+          </aside>
+          <div class="editor-area">
+            <div class="page-header">
+              <input id="pageTitle" class="page-title" placeholder="Trang không tiêu đề">
+              <div class="type-tabs">
+                <button data-type="note">✎ Ghi chép</button>
+                <button data-type="pdf">▤ PDF</button>
+                <button data-type="mindmap">⌘ Mind map</button>
+              </div>
+            </div>
+
+            <section class="tool-view" id="noteView">
+              <div class="editor-toolbar" id="editorToolbar">
+                <button data-command="bold"><b>B</b></button><button data-command="italic"><i>I</i></button><button data-command="underline"><u>U</u></button>
+                <span></span><button data-command="formatBlock" data-value="h2">H2</button><button data-command="insertUnorderedList">• List</button><button data-command="insertOrderedList">1. List</button>
+                <span></span><button data-command="hiliteColor" data-value="#fff0a8">Highlight</button><button data-command="removeFormat">Xóa định dạng</button>
+              </div>
+              <div id="richEditor" class="rich-editor" contenteditable="true" data-placeholder="Bắt đầu viết ở đây..."></div>
+            </section>
+
+            <section class="tool-view hidden" id="pdfView">
+              <div class="pdf-tools">
+                <label class="secondary">Tải PDF lên<input id="pdfInput" type="file" accept="application/pdf"></label>
+                <button class="secondary" id="drawToggle">✎ Bật bút vẽ</button>
+                <button class="secondary" id="clearDrawing">Xóa nét vẽ</button>
+                <span class="save-state" id="pdfName">Chưa có PDF</span>
+              </div>
+              <div class="pdf-layout">
+                <div class="pdf-stage" id="pdfStage"><div class="pdf-placeholder"><strong>Thêm tài liệu PDF</strong><span>Bạn có thể đọc, vẽ lên vùng hiển thị và ghi chú bên cạnh.</span></div><iframe id="pdfFrame" title="Tài liệu PDF"></iframe><canvas id="drawCanvas"></canvas></div>
+                <textarea id="pdfNotes" placeholder="Ghi chú cho tài liệu PDF..."></textarea>
+              </div>
+            </section>
+
+            <section class="tool-view hidden" id="mindmapView">
+              <div class="map-tools"><button class="secondary" id="addChildBtn">＋ Thêm nhánh con</button><button class="secondary" id="deleteNodeBtn">Xóa nhánh</button><span>Nhấp một nhánh để chọn · kéo để di chuyển</span></div>
+              <div class="mindmap-canvas" id="mindmapCanvas"><svg id="mapLines"></svg><div id="mapNodes"></div></div>
+            </section>
+            <div class="save-indicator" id="saveIndicator">✓ Đã lưu</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="notebookDialog">
+    <form method="dialog" id="notebookForm">
+      <button class="dialog-close" value="cancel" aria-label="Đóng">×</button>
+      <p class="eyebrow">NOTEBOOK MỚI</p><h2>Tạo một cuốn sổ</h2>
+      <label>Tên notebook<input id="newBookName" required maxlength="60" placeholder="Ví dụ: Kế hoạch năm 2027"></label>
+      <fieldset><legend>Màu bìa</legend><div class="color-options" id="colorOptions"></div></fieldset>
+      <div class="dialog-actions"><button value="cancel" class="secondary">Hủy</button><button value="default" class="primary" id="createBookBtn">Tạo notebook</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
